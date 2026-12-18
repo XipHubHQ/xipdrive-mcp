@@ -1,0 +1,2 @@
+# A version resolves only once it has been published this many minutes.
+minimumReleaseAge: 1440

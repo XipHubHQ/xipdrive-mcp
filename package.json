@@ -1,0 +1,56 @@
+{
+  "name": "@xiphub/xipdrive-mcp",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XipHubHQ/xipdrive-mcp.git"
+  },
+  "homepage": "https://github.com/XipHubHQ/xipdrive-mcp#readme",
+  "bugs": {
+    "url": "https://xipdrive.com/contact/"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "xipdrive-mcp": "./dist/bin.js"
+  },
+  "mcpName": "com.xipdrive/ipfs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@10.23.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "format": "prettier --write src README.md package.json tsconfig.json tsconfig.build.json vitest.config.ts",
+    "format:check": "prettier --check src README.md package.json tsconfig.json tsconfig.build.json vitest.config.ts",
+    "gates": "scripts/gates.sh",
+    "prepare": "node -e \"const {execSync}=require('node:child_process');try{execSync('git rev-parse --is-inside-work-tree',{stdio:'ignore'});execSync('git config core.hooksPath .githooks')}catch{}\"",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@xiphub/xipdrive-sdk": "0.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.6",
+    "prettier": "3.9.9",
+    "typescript": "6.0.3",
+    "vitest": "5.0.1"
+  }
+}
